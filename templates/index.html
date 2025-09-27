@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Colly + htmx Scraper</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://unpkg.com/htmx.org@1.9.12" defer></script>
+    <style>
+      body {
+        font-family:
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          sans-serif;
+        margin: 2rem;
+      }
+      form {
+        display: grid;
+        gap: 0.75rem;
+        max-width: 720px;
+      }
+      label {
+        font-weight: 600;
+      }
+      input[type="text"],
+      textarea {
+        width: 100%;
+        padding: 0.6rem 0.7rem;
+        border: 1px solid #d1d5db;
+        border-radius: 0.5rem;
+      }
+      button {
+        background: #111827;
+        color: #fff;
+        border: 0;
+        padding: 0.7rem 1rem;
+        border-radius: 0.5rem;
+        cursor: pointer;
+      }
+      button[disabled] {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      .muted {
+        color: #6b7280;
+        font-size: 0.9rem;
+      }
+      .indicator {
+        display: inline-block;
+        width: 1rem;
+        height: 1rem;
+        border-radius: 9999px;
+        background: #e5e7eb;
+        margin-left: 0.5rem;
+      }
+      .htmx-request .indicator {
+        background: #10b981;
+      }
+      .card {
+        border: 1px solid #e5e7eb;
+        border-radius: 0.75rem;
+        padding: 1rem;
+        margin: 1rem 0;
+      }
+      code,
+      pre {
+        background: #f3f4f6;
+        padding: 0.15rem 0.35rem;
+        border-radius: 0.35rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Broken Links Finder</h1>
+    <p class="muted">
+      Crawl depth is fixed to <strong>{{.MaxDepth}}</strong> and restricted to
+      the same domain as the starting URL.
+    </p>
+
+    <form hx-post="/scrape" hx-target="#results" hx-swap="innerHTML">
+      <div>
+        <label for="url">Start URL</label>
+        <input
+          type="text"
+          id="url"
+          name="url"
+          placeholder="https://example.com"
+          required
+        />
+      </div>
+      <div>
+        <label for="keywords">Keywords (comma or newline separated)</label>
+        <textarea
+          id="keywords"
+          name="keywords"
+          rows="4"
+          placeholder="login, privacy, careers"
+          required
+        ></textarea>
+      </div>
+      <div>
+        <button type="submit">Scrape</button>
+        <span class="indicator" aria-label="loading indicator"></span>
+      </div>
+      <p class="muted">
+        Heads up: we cap results per request to keep responses snappy.
+      </p>
+    </form>
+
+    <div id="results" class="card" style="min-height: 3rem">
+      <em class="muted">Results will appear here.</em>
+    </div>
+  </body>
+</html>

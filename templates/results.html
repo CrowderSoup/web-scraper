@@ -1,0 +1,39 @@
+<div>
+  <h2>Results</h2>
+  <p class="muted">
+    Searched <strong>{{.StartedURL}}</strong> up to depth 5 for: {{range $i, $k
+    := .Keywords}}<code>{{$k}}</code>{{if lt (add $i 1) (len $.Keywords)}},
+    {{end}}{{end}} &middot; Completed in {{printf "%.1fs" .Duration.Seconds}}
+  </p>
+
+  {{if not .Pages}}
+  <div class="card"><em>No matches found.</em></div>
+  {{end}} {{range .Pages}}
+  <div class="card">
+    <div
+      style="
+        display: flex;
+        justify-content: space-between;
+        gap: 0.5rem;
+        align-items: baseline;
+      "
+    >
+      <a
+        href="{{.URL}}"
+        target="_blank"
+        rel="noopener noreferrer"
+        style="font-weight: 700; text-decoration: none; color: #111827"
+      >
+        {{if .Title}}{{.Title}}{{else}}{{.URL}}{{end}}
+      </a>
+      <span class="muted">{{.Hits}} hit{{if ne .Hits 1}}s{{end}}</span>
+    </div>
+    <div style="margin-top: 0.5rem">
+      {{range .Snippets}}
+      <p style="margin: 0.25rem 0">{{.}}</p>
+      {{end}}
+    </div>
+    <div class="muted" style="margin-top: 0.5rem"><small>{{.URL}}</small></div>
+  </div>
+  {{end}}
+</div>
